@@ -1,0 +1,105 @@
+### CafeWeb Builder API Tests
+### Install REST Client extension in VS Code, then click "Send Request"
+
+@baseUrl = http://localhost:5000/api
+@token = YOUR_JWT_TOKEN_HERE
+
+### ─── AUTH ─────────────────────────────
+
+### Register new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ramesh Sharma",
+  "email": "ramesh@example.com",
+  "username": "rameshsharma",
+  "password": "password123"
+}
+
+###
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ramesh@example.com",
+  "password": "password123"
+}
+
+###
+
+### Get current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### ─── BUSINESS ───────────────────────
+
+### Get business
+GET {{baseUrl}}/business
+Authorization: Bearer {{token}}
+
+###
+
+### Update business info
+PUT {{baseUrl}}/business
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "businessName": "Sharma's Sweet Shop",
+  "tagline": "Traditional sweets since 1985",
+  "description": "We serve authentic Indian sweets made fresh daily.",
+  "businessType": "Sweet Shop",
+  "phone": "9876543210",
+  "whatsapp": "919876543210",
+  "address": "Shop No. 5, MG Road",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "pincode": "302001",
+  "themeColor": "#D97706"
+}
+
+###
+
+### Toggle publish
+PATCH {{baseUrl}}/business/publish
+Authorization: Bearer {{token}}
+
+### ─── MENU ───────────────────────────
+
+### Get menu
+GET {{baseUrl}}/menu
+Authorization: Bearer {{token}}
+
+###
+
+### Add menu item
+POST {{baseUrl}}/menu
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Masala Chai",
+  "price": 30,
+  "category": "Beverages",
+  "description": "Freshly brewed with ginger and cardamom",
+  "isVeg": true
+}
+
+###
+
+### Delete menu item (replace ITEM_ID)
+DELETE {{baseUrl}}/menu/ITEM_ID
+Authorization: Bearer {{token}}
+
+### ─── SITE (PUBLIC) ──────────────────
+
+### Get public site
+GET {{baseUrl}}/site/rameshsharma
+
+###
+
+### Health check
+GET {{baseUrl}}/health

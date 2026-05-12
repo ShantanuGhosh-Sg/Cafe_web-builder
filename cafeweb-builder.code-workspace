@@ -1,0 +1,83 @@
+{
+  "folders": [
+    { "name": "☕ CafeWeb Builder (Root)", "path": "." },
+    { "name": "🔧 Backend", "path": "backend" },
+    { "name": "⚛️  Frontend", "path": "frontend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "emmet.includeLanguages": { "javascript": "javascriptreact" },
+    "files.associations": { "*.js": "javascriptreact" },
+    "terminal.integrated.env.windows": {},
+    "editor.fontSize": 14,
+    "editor.lineHeight": 1.6,
+    "workbench.colorTheme": "Dark+",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "tailwindCSS.includeLanguages": { "javascript": "javascript", "html": "HTML" },
+    "tailwindCSS.experimental.classRegex": [
+      ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss",
+      "mongodb.mongodb-vscode",
+      "humao.rest-client",
+      "christian-kohler.path-intellisense",
+      "dsznajder.es7-react-js-snippets",
+      "pkief.material-icon-theme",
+      "formulahendry.auto-rename-tag",
+      "naumovs.color-highlight",
+      "mechatroner.rainbow-csv"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug Backend",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder}/backend",
+        "program": "${workspaceFolder}/backend/server.js",
+        "envFile": "${workspaceFolder}/backend/.env",
+        "console": "integratedTerminal",
+        "restart": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Start Both Servers",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "🔧 Start Backend Only",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "⚛️ Start Frontend Only",
+        "type": "shell",
+        "command": "npm start",
+        "options": { "cwd": "${workspaceFolder}/frontend" },
+        "presentation": { "reveal": "always", "panel": "new" }
+      }
+    ]
+  }
+}
